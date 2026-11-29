@@ -1,10 +1,11 @@
+#!/usr/bin/env python3
 import os
 
 os.environ["PYGAME_HIDE_SUPPORT_PROMPT"] = "hide"
 
 import random
 import time
-from datetime import datetime
+from datetime import UTC, datetime
 
 import matplotlib.pyplot as plt
 import pygame
@@ -306,7 +307,7 @@ class RunPaths:
         os.makedirs(self.manual_sweeps_dir, exist_ok=True)
         os.makedirs(self.ga_dir, exist_ok=True)
 
-        self.timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        self.timestamp = datetime.now(tz=UTC).astimezone().strftime("%Y-%m-%d_%H-%M-%S")
         self.run_type = run_type
 
         if self.run_type == "single_run":
@@ -337,10 +338,7 @@ def is_crash(x, y, snake):
     if x >= SCREEN_WIDTH or y >= SCREEN_HEIGHT or x < 0 or y < 0:
         return True
 
-    if [x, y] in snake[1:-1]:
-        return True
-    else:
-        return False
+    return [x, y] in snake[1:-1]
 
 
 def spawn_food(snake, randomizer):
