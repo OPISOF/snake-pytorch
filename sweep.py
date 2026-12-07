@@ -158,9 +158,13 @@ class GeneticAlgorithm:
         )
 
         ga_instance.run()
-        print("The process is finished! Look at the graph.")
-        fitness_graph = ga_instance.plot_fitness()
-        fitness_graph.savefig(f"{self.run_paths.experiment_dir}/fitness_graph.png")
+
+        matplotlib_use("Agg")
+        ga_instance.plot_fitness(
+            save_dir=f"{self.run_paths.experiment_dir}/fitness_graph.png"
+        )
+        print("The genetic algorithm is finished! Look at the graph.")
+
         ga_instance.save(f"./{self.run_paths.experiment_dir}/pygad_GA")
 
 
