@@ -1,3 +1,5 @@
 num_generations = 15
 num_parents_mating = 8
 sol_per_pop = 16
+
+seeds = [0, 1, 10, 37, 42]

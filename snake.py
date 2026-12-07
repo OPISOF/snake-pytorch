@@ -316,6 +316,8 @@ class RunPaths:
             self.experiment_dir = f"{self.manual_sweeps_dir}/{self.timestamp}"
         elif self.run_type == "GA":
             self.experiment_dir = f"{self.ga_dir}/{self.timestamp}"
+            self.verification_dir = f"{self.experiment_dir}/verification"
+            os.makedirs(self.verification_dir, exist_ok=True)
 
         os.makedirs(self.experiment_dir, exist_ok=True)
 
