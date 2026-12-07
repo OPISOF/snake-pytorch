@@ -22,6 +22,8 @@ PARAMETER_NAMES = [
     "death_reward",
     "eating_reward",
     "step_limit",
+    "games_after_exploration",
+    "seed",
 ]
 
 
