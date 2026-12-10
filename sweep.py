@@ -51,8 +51,8 @@ class Config:
                     experiment_config["config_name"] = config_name
                     self.configs.append(experiment_config)
 
-    def build_verification(self, run_paths, ga_parameters):
-        stats = pandas.read_csv(f"{run_paths.experiment_dir}/stats.csv")
+    def build_verification(self, experiment_dir, ga_parameters):
+        stats = pandas.read_csv(f"{experiment_dir}/stats.csv")
         mean_score_column = stats["mean_score (last 100 games)"].to_dict()
         best_solutions = sorted(mean_score_column.items(), key=lambda x: x[1])[-5:]
         stats = stats.to_dict()
@@ -162,10 +162,11 @@ class GeneticAlgorithm:
         print(f"Generations completed: {ga_instance.generations_completed}")
 
     def check_best_solutions(self):
-        self.config.build_verification(self.run_paths, self.ga_parameters)
-
         self.run_paths.run_type = "manual_sweep"
         self.run_paths.experiment_dir = self.run_paths.verification_dir
+        self.config.build_verification(
+            self.run_paths.experiment_dir, self.ga_parameters
+        )
 
         processes = min(len(self.config.configs), MAX_WORKERS)
         jobs = []
