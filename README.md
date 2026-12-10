@@ -97,7 +97,7 @@ seeds = [0, 10, 42]
 
 > Other genetic algorithm parameters, such as selectable genes, `parent_selection_type`, `crossover_type` and `mutation_type` are currently set in the code.
 
-After the experiments the results will be in the experiments folder. You can find there run plots, csv file, fitness_graph, which shows the algorithm's progress during the generations, and the best pygad solution (pygad_GA.pkl). 
+After the experiments the results will be in the experiments folder. You can find there run plots, csv file, fitness_graph, which shows the algorithm's progress during the generations, the pygad instance (`pygad_GA.pkl`), and the best configuration with the average mean score recorded in a comment. 
 
 ## Config
 
