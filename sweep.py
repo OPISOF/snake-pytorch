@@ -211,6 +211,7 @@ class GeneticAlgorithm:
             on_generation=self.on_generation,
         )
 
+        print("Genetic algorithm is running")
         ga_instance.run()
 
         matplotlib_use("Agg")
