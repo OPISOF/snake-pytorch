@@ -246,6 +246,7 @@ def save_best_solution(experiment_dir):
         average_mean_scores[run_name] = average_score
 
     best_solution = max(average_mean_scores, key=average_mean_scores.get)
+    best_average_mean_score = average_mean_scores[best_solution]
 
     for row_number, run_name in stats["name"].items():
         if run_name.split("_", 2)[2] == best_solution:
@@ -256,6 +257,10 @@ def save_best_solution(experiment_dir):
             break
 
     config_file = tomlkit.document()
+    config_file.add(
+        tomlkit.comment(f"The average mean score is {best_average_mean_score}")
+    )
+    config_file.add(tomlkit.nl())
     for parameter, value in best_config.items():
         config_file.add(parameter, value)
 
@@ -321,6 +326,8 @@ def manual_main():
             )
         for job in jobs:
             job.get()
+
+    save_best_solution(run_paths.experiment_dir)
 
 
 def main():
