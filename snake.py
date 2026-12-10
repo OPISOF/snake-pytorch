@@ -295,7 +295,7 @@ class Plot:
 
 
 class RunPaths:
-    def __init__(self, run_type):
+    def __init__(self, run_type, parent_dir=None):
         self.single_runs_dir = "./runs/single_runs"
         self.manual_sweeps_dir = "./runs/manual_sweeps"
         self.ga_dir = "./runs/GA"
@@ -316,8 +316,8 @@ class RunPaths:
             self.experiment_dir = f"{self.manual_sweeps_dir}/{self.timestamp}"
         elif self.run_type == "GA":
             self.experiment_dir = f"{self.ga_dir}/{self.timestamp}"
-            self.verification_dir = f"{self.experiment_dir}/verification"
-            os.makedirs(self.verification_dir, exist_ok=True)
+        elif self.run_type == "verification":
+            self.experiment_dir = f"{parent_dir}/verification"
 
         os.makedirs(self.experiment_dir, exist_ok=True)
 
@@ -327,7 +327,7 @@ class RunPaths:
         if self.run_type == "single_run":
             self.file_path = f"{self.experiment_dir}/{self.timestamp}"
 
-        elif self.run_type == "manual_sweep":
+        elif self.run_type in ("manual_sweep", "verification"):
             self.file_name = f"run{run_number:03d}_seed{seed}_{config_name}"
             self.file_path = f"{self.experiment_dir}/{self.file_name}"
 

@@ -137,6 +137,10 @@ class GeneticAlgorithm:
         self.run_paths = snake.RunPaths("GA")
         self.results = ResultsLog(self.run_paths.experiment_dir)
 
+        self.verification_paths = snake.RunPaths(
+            "verification", parent_dir=self.run_paths.experiment_dir
+        )
+
     def score_parameters(self, ga_instance, solution, solution_idx):
         parameters = {
             "inner_layer": solution[0],
@@ -162,8 +166,6 @@ class GeneticAlgorithm:
         print(f"Generations completed: {ga_instance.generations_completed}")
 
     def check_best_solutions(self):
-        self.run_paths.run_type = "manual_sweep"
-        self.run_paths.experiment_dir = self.run_paths.verification_dir
         self.config.build_verification(
             self.run_paths.experiment_dir, self.ga_parameters
         )
@@ -171,7 +173,7 @@ class GeneticAlgorithm:
         processes = min(len(self.config.configs), MAX_WORKERS)
         jobs = []
         run_number = 0
-        results = ResultsLog(self.run_paths.experiment_dir)
+        results = ResultsLog(self.verification_paths.experiment_dir)
 
         with Pool(processes) as pool:
             for parameters in self.config.configs:
@@ -182,7 +184,7 @@ class GeneticAlgorithm:
                         args=(
                             parameters,
                             results,
-                            self.run_paths,
+                            self.verification_paths,
                             run_number,
                         ),
                         kwds={"config_name": parameters["config_name"]},
