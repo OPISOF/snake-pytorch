@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pandas
 import pygad
+import tomlkit
 import tomllib as toml
 from matplotlib import use as matplotlib_use
 
@@ -222,8 +223,46 @@ class GeneticAlgorithm:
 
         print("5 best solutions are verifying with other random seeds. Please wait")
         self.check_best_solutions()
+        save_best_solution(self.verification_paths.experiment_dir)
 
-        print("The process is finished! Check the sheet")
+        print("The process is finished! Check the found config")
+
+
+def save_best_solution(experiment_dir):
+    stats = pandas.read_csv(f"{experiment_dir}/stats.csv").to_dict()
+    scores = stats["mean_score (last 100 games)"]
+
+    run_scores = {}
+    for row_number, run_name in stats["name"].items():
+        run_name = run_name.split("_", 2)[2]
+        if run_name not in run_scores:
+            run_scores[run_name] = [scores[row_number]]
+        else:
+            run_scores[run_name].append(scores[row_number])
+
+    average_mean_scores = {}
+    for run_name, mean_scores in run_scores.items():
+        average_score = sum(mean_scores) / len(mean_scores)
+        average_mean_scores[run_name] = average_score
+
+    best_solution = max(average_mean_scores, key=average_mean_scores.get)
+
+    for row_number, run_name in stats["name"].items():
+        if run_name.split("_", 2)[2] == best_solution:
+            best_config = {}
+            for key, value in stats.items():
+                if key in PARAMETER_NAMES and key != "seed":
+                    best_config[key] = value[row_number]
+            break
+
+    config_file = tomlkit.document()
+    for parameter, value in best_config.items():
+        config_file.add(parameter, value)
+
+    with open(
+        f"{experiment_dir}/best_config.toml", mode="wt", encoding="utf-8"
+    ) as file:
+        tomlkit.dump(config_file, file)
 
 
 def run_experiment(
