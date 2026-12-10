@@ -75,7 +75,7 @@ Seed values are required. Each configuration will be tested with them.
 
 > You don't have to write every parameter. Your configuration will use default values from config.toml for non-mentioned parameters. 
 
-Inside the experiment folder will be saved each run's plot and a csv with the results of each run.  
+Inside the experiment folder will be saved each run's plot, a csv with the results of each run and the best (or the only) configuration with the average mean score recorded in a comment.  
 
 ### Genetic algorithm
 
