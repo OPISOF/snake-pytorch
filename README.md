@@ -83,9 +83,17 @@ Inside the experiment folder will be saved each run's plot, a csv with the resul
 python3 sweep.py --ga
 ```
 
-The genetic algorithm powered by PyGad finds the best DQN parameters.  
+The genetic algorithm powered by PyGad finds the best DQN parameters. After the genetic algorithm the five best solutions are evaluated using different seeds.   
 
-The `ga.toml` file keeps some of the genetic algorithm parameters.You can change the number of generations (`num_generations`), the number of parents mating (`num_parents_mating`) and the solutions per population (`sol_per_pop`) there. 
+The `ga.toml` file keeps some of the genetic algorithm parameters.You can change the number of generations (`num_generations`), the number of parents mating (`num_parents_mating`), the solutions per population (`sol_per_pop`), and random seed values (`seeds`) there. 
+
+Random seed values are required for the verification of the best solutions. Each of the five best solutions will be tested using all the seeds. 
+
+The seeds must be provided as a list, for example:
+
+```toml
+seeds = [0, 10, 42]
+```
 
 > Other genetic algorithm parameters, such as selectable genes, `parent_selection_type`, `crossover_type` and `mutation_type` are currently set in the code.
 
