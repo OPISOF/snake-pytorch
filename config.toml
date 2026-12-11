@@ -1,8 +1,10 @@
-inner_layer = 64
-trainer_gamma = 0.927
-learning_rate = 0.000124
-exploration_games = 1193
-survival_reward = 0.01
+# The average mean score is 49.638
+
+inner_layer = 256
+trainer_gamma = 0.909
+learning_rate = 6.54e-05
+exploration_games = 243
+survival_reward = 0.0
 death_reward = -10
 eating_reward = 10
 step_limit = 200
